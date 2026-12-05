@@ -1,4 +1,4 @@
-﻿---
+---
 name: mcp-config-guard
 description: >-
   Audit Model Context Protocol (MCP) configuration files (.mcp.json,
@@ -19,8 +19,7 @@ rule files before committing or deploying changes.
 
 ## Prerequisites
 
-- Node.js 18+ (
-px -y github:CraftCamp1/mcp-config-guard .).
+- Node.js 18+ (`npx -y github:CraftCamp1/mcp-config-guard .`).
 - Zero API keys or external network calls required during scanning.
 
 ## Quick Start
@@ -61,12 +60,11 @@ npx -y github:CraftCamp1/mcp-config-guard . --fix
 ## Rules Checked (MCP001–MCP016)
 
 - Hardcoded API keys, Bearer tokens, and secret environment variables.
-- Unpinned 
-px -y, uvx, or docker run :latest package references.
-- Shell injection wrappers (sh -c, ash -c, cmd /c) and unsafe metacharacters.
-- Unencrypted http:// remote MCP endpoints on non-loopback hosts or missing auth headers.
-- Overly broad filesystem roots (/, ~, $HOME) and wildcard * auto-approve lists.
-- Prompt-injection patterns in AGENTS.md, CLAUDE.md, and .cursorrules.
+- Unpinned `npx -y`, `uvx`, or `docker run :latest` package references.
+- Shell injection wrappers (`sh -c`, `bash -c`, `cmd /c`) and unsafe metacharacters.
+- Unencrypted `http://` remote MCP endpoints on non-loopback hosts or missing auth headers.
+- Overly broad filesystem roots (`/`, `~`, `$HOME`) and wildcard `*` auto-approve lists.
+- Prompt-injection patterns in `AGENTS.md`, `CLAUDE.md`, and `.cursorrules`.
 
 ## References
 
