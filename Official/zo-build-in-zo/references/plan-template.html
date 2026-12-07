@@ -1,0 +1,1983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{PAGE_TITLE}} · Zo Plan</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    /* Zo design system 1.2.0 palette (neutral grey mats, warm ink & subtle paper) */
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-hover: #f9f8f6;
+    --surface-mat: #f8f8f8;
+    --surface-muted: #f4f4f4;
+    --surface-warm: #f4f1ec;
+    --paper-bone: #ece7de;
+    --paper-bone-2: #ded7ca;
+    --code-bg: #f6f5f2;
+
+    --ink: #2a2928;
+    --ink-2: #5f5b56;
+    --ink-3: #78736c;
+    --on-inverse: #ffffff;
+
+    --line: rgba(42, 41, 40, 0.10);
+    --line-soft: rgba(42, 41, 40, 0.06);
+    --line-strong: rgba(42, 41, 40, 0.24);
+    --link-underline: #95918c;
+    --dot: rgba(42, 41, 40, 0.12);
+
+    /* Semantic schematic tokens */
+    --edge: #4e4a45;
+    --edge-soft: #857f78;
+    --agent: #c94a29;
+    --agent-ink: #a6371b;
+    --agent-tint: rgba(201, 74, 41, 0.06);
+    --warn: #945d14;
+    --warn-bg: #f9f3e7;
+    --ok: #1f6f67;
+    --ok-bg: #eaf4f2;
+
+    /* Domain accent tones */
+    --tone-slate: #4e4b47;
+    --tone-cobalt: #4771a5;
+    --tone-teal: #1f6f67;
+    --tone-amber: #9c6514;
+    --tone-terracotta: #bb745e;
+    --hue: var(--tone-slate);
+
+    /* Elevation & geometry */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-paper: 0 1px 0 rgba(42, 41, 40, 0.04), 0 8px 24px -16px rgba(42, 41, 40, 0.12);
+    --shadow-plate: 0 1px 2px rgba(42, 41, 40, 0.03);
+    --ease: 180ms cubic-bezier(0.2, 0.85, 0.2, 1);
+
+    /* Typography — aligns with Zo Cloud (Hanken Grotesk when available, crisp system fallback) */
+    --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    /* Subtle paper grain tile (inline data URI so zero external fetches are needed) */
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+
+    color-scheme: light;
+  }
+
+  .tone-slate { --hue: var(--tone-slate); }
+  .tone-cobalt { --hue: var(--tone-cobalt); }
+  .tone-teal { --hue: var(--tone-teal); }
+  .tone-amber { --hue: var(--tone-amber); }
+  .tone-terracotta { --hue: var(--tone-terracotta); }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      --bg: #232221;
+      --surface: #282725;
+      --surface-hover: #302e2c;
+      --surface-mat: #2a2a2a;
+      --surface-muted: #32312f;
+      --surface-warm: #2c2a28;
+      --paper-bone: #363431;
+      --paper-bone-2: #46433e;
+      --code-bg: #1d1c1b;
+
+      --ink: #f1f1f1;
+      --ink-2: #c4c4c4;
+      --ink-3: #929292;
+      --on-inverse: #2a2928;
+
+      --line: rgba(241, 241, 241, 0.14);
+      --line-soft: rgba(241, 241, 241, 0.08);
+      --line-strong: rgba(241, 241, 241, 0.30);
+      --link-underline: #868686;
+      --dot: rgba(241, 241, 241, 0.12);
+
+      --edge: #c9c6c1;
+      --edge-soft: #8e8a84;
+      --agent: #e06a4a;
+      --agent-ink: #f0896b;
+      --agent-tint: rgba(224, 106, 74, 0.10);
+      --warn: #e0a854;
+      --warn-bg: #342c21;
+      --ok: #5bb5ac;
+      --ok-bg: #223230;
+
+      --tone-slate: #b5b2ac;
+      --tone-cobalt: #72a2dc;
+      --tone-teal: #57afa6;
+      --tone-amber: #d8a14c;
+      --tone-terracotta: #c78f7a;
+
+      --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.25), 0 10px 28px -18px rgba(0, 0, 0, 0.55);
+      --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.25);
+
+      color-scheme: dark;
+    }
+  }
+
+  html[data-theme="dark"] {
+    --bg: #232221;
+    --surface: #282725;
+    --surface-hover: #302e2c;
+    --surface-mat: #2a2a2a;
+    --surface-muted: #32312f;
+    --surface-warm: #2c2a28;
+    --paper-bone: #363431;
+    --paper-bone-2: #46433e;
+    --code-bg: #1d1c1b;
+
+    --ink: #f1f1f1;
+    --ink-2: #c4c4c4;
+    --ink-3: #929292;
+    --on-inverse: #2a2928;
+
+    --line: rgba(241, 241, 241, 0.14);
+    --line-soft: rgba(241, 241, 241, 0.08);
+    --line-strong: rgba(241, 241, 241, 0.30);
+    --link-underline: #868686;
+    --dot: rgba(241, 241, 241, 0.12);
+
+    --edge: #c9c6c1;
+    --edge-soft: #8e8a84;
+    --agent: #e06a4a;
+    --agent-ink: #f0896b;
+    --agent-tint: rgba(224, 106, 74, 0.10);
+    --warn: #e0a854;
+    --warn-bg: #342c21;
+    --ok: #5bb5ac;
+    --ok-bg: #223230;
+
+    --tone-slate: #b5b2ac;
+    --tone-cobalt: #72a2dc;
+    --tone-teal: #57afa6;
+    --tone-amber: #d8a14c;
+    --tone-terracotta: #c78f7a;
+
+    --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.25), 0 10px 28px -18px rgba(0, 0, 0, 0.55);
+    --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.25);
+
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--bg);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Main single-column editorial container */
+  .page {
+    width: 100%;
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: clamp(22px, 4vw, 44px) clamp(16px, 3.6vw, 32px) 72px;
+  }
+
+  /* Quiet in-flow top line (deliberately not sticky) */
+  .doc-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 16px;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+  }
+
+  .doc-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .doc-brand a {
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color var(--ease), border-color var(--ease);
+  }
+
+  .doc-brand a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--link-underline);
+  }
+
+  .doc-sep { opacity: 0.45; }
+
+  .doc-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .doc-tools:empty,
+  [data-js-only] { display: none; }
+  html.has-js [data-js-only] { display: inline-flex; }
+
+  /* Subtle theme toggle (revealed only when JS runs) */
+  .theme-rocker {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-muted);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: border-color var(--ease);
+  }
+
+  .theme-rocker:hover { border-color: var(--line-strong); }
+
+  .theme-rocker[hidden] { display: none; }
+
+  .theme-seg {
+    padding: 2px 8px;
+    border-radius: 999px;
+    line-height: 1.4;
+    transition: background var(--ease), color var(--ease);
+  }
+
+  .theme-seg.is-on {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Hero card — subtle warm paper sheet with feathered drafting accent */
+  .paper-sheet {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--surface-warm);
+    background-image: var(--paper-grain);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 40px);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .paper-ornament {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 240px;
+    height: 180px;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 0 0 14px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--hue);
+    flex-shrink: 0;
+  }
+
+  .status-pill[data-status="live"] .status-dot { background: var(--ok); }
+  .status-pill[data-status="proposed"] .status-dot { background: var(--hue); }
+  .status-pill[data-status="in-progress"] .status-dot { background: var(--warn); }
+
+  .eyebrow-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .paper-sheet h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    text-wrap: balance;
+    max-width: 28ch;
+  }
+
+  .lede {
+    margin: 0;
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
+    line-height: 1.56;
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 22px;
+  }
+
+  .hero-actions:empty { display: none; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--on-inverse);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity var(--ease), background var(--ease), border-color var(--ease);
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-primary[data-state="done"] { background: var(--ok); border-color: var(--ok); color: #ffffff; }
+  .btn-primary[data-state="err"] { background: var(--agent); border-color: var(--agent); color: #ffffff; }
+
+  .btn-primary.compact {
+    padding: 5px 11px;
+    font-size: 0.75rem;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 450;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background var(--ease), border-color var(--ease);
+  }
+
+  .btn-ghost:hover {
+    background: var(--surface-hover);
+    border-color: var(--ink);
+  }
+
+  .action-hint {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+  }
+
+  /* 4-cell spec strip anchored at bottom of hero paper sheet */
+  dl.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px 20px;
+    margin: 26px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  dl.facts > div {
+    min-width: 0;
+  }
+
+  dl.facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 0 0 3px;
+  }
+
+  dl.facts dd {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.42;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Quiet jump links */
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    margin: 18px 0 0;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.82rem;
+  }
+
+  nav.toc:empty { display: none; }
+
+  nav.toc a {
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 2px 0;
+    border-bottom: 1.5px solid transparent;
+    transition: color var(--ease), border-color var(--ease);
+  }
+
+  nav.toc a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--hue);
+  }
+
+  /* Sections — clean vertical single-column cadence */
+  .plan-section {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .plan-section.first {
+    margin-top: 32px;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .sec-head {
+    margin-bottom: 18px;
+  }
+
+  .sec-num {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plan-section h2 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .sec-lede {
+    margin: 8px 0 0;
+    font-size: 0.98rem;
+    line-height: 1.56;
+    color: var(--ink-2);
+    max-width: 66ch;
+  }
+
+  .plan-section h3 {
+    margin: 26px 0 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .prose p,
+  .plan-section > p {
+    margin: 0 0 14px;
+    max-width: 68ch;
+    color: var(--ink);
+  }
+
+  .prose p:last-child { margin-bottom: 0; }
+
+  .prose ul, .prose ol,
+  .plan-section > ul, .plan-section > ol {
+    margin: 0 0 16px;
+    padding-left: 1.3rem;
+    max-width: 68ch;
+  }
+
+  .prose li + li,
+  .plan-section > ul li + li,
+  .plan-section > ol li + li {
+    margin-top: 6px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: var(--link-underline);
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    text-decoration-color: var(--ink);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--code-bg);
+    border: 1px solid var(--line-soft);
+    padding: 0.08em 0.34em;
+    border-radius: 4px;
+  }
+
+  strong { font-weight: 600; }
+
+  .block { margin-top: 20px; }
+  .block:first-child { margin-top: 0; }
+
+  /* Semantic SVG schematic plate */
+  figure.diagram {
+    position: relative;
+    margin: 24px 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-plate);
+  }
+
+  .dg-head-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dg-head-left {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    min-width: 0;
+  }
+
+  .dg-fig {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--agent-ink);
+    background: var(--agent-tint);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dg-title {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+
+  .dg-scroll {
+    overflow-x: auto;
+    background-color: var(--surface-mat);
+    background-image: radial-gradient(var(--dot) 0.95px, transparent 0.95px);
+    background-size: 16px 16px;
+    background-position: 8px 8px;
+    padding: 16px 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dg-scroll svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+    font-family: var(--font-sans);
+  }
+
+  @media (max-width: 640px) {
+    .dg-scroll svg {
+      max-width: none;
+    }
+  }
+
+  /* SVG node & edge primitives (Atlas semantic grammar + Zo Cloud tokens) */
+  .dg-zone rect {
+    fill: var(--surface-warm);
+    fill-opacity: 0.52;
+    stroke: var(--line-strong);
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+  }
+
+  .dg-zone text {
+    fill: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 9.8px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .dg-node {
+    transition: opacity var(--ease);
+  }
+
+  .dg-node .dg-shape {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+    stroke-width: 1.2;
+    transition: stroke var(--ease), fill var(--ease);
+  }
+
+  .dg-node text {
+    fill: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    text-anchor: middle;
+    letter-spacing: -0.005em;
+  }
+
+  .dg-node text.sub {
+    fill: var(--ink-2);
+    font-size: 10.2px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .dg-actor .dg-shape {
+    fill: var(--paper-bone);
+    stroke: var(--edge-soft);
+    stroke-width: 1.15;
+  }
+
+  .dg-step .dg-shape {
+    fill: var(--surface);
+    stroke: var(--edge);
+    stroke-width: 1.2;
+  }
+
+  .dg-agent .dg-shape {
+    fill: var(--surface);
+    stroke: var(--agent);
+    stroke-width: 1.6;
+  }
+
+  .dg-agent .dg-agent-bar {
+    fill: var(--agent);
+    stroke: none;
+  }
+
+  .dg-choice .dg-shape {
+    fill: var(--surface-warm);
+    stroke: var(--edge);
+    stroke-width: 1.25;
+  }
+
+  .dg-store .dg-shape {
+    fill: var(--surface);
+    stroke: var(--edge);
+    stroke-width: 1.2;
+  }
+
+  .dg-store .dg-store-cap {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  .dg-system .dg-shape {
+    fill: var(--surface);
+    stroke: var(--edge);
+    stroke-width: 1.2;
+  }
+
+  .dg-system .dg-sys-bar {
+    fill: var(--hue);
+    stroke: none;
+  }
+
+  .dg-edge {
+    fill: none;
+    stroke: var(--edge);
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity var(--ease), stroke var(--ease), stroke-width var(--ease);
+  }
+
+  .dg-edge.dashed {
+    stroke: var(--edge-soft);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+  }
+
+  .dg-head {
+    fill: var(--edge);
+    transition: opacity var(--ease), fill var(--ease);
+  }
+
+  .dg-head.dashed {
+    fill: var(--edge-soft);
+  }
+
+  .dg-label {
+    fill: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 9.8px;
+    font-weight: 500;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: var(--surface-mat);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    transition: opacity var(--ease), fill var(--ease);
+  }
+
+  .dg-label.start { text-anchor: start; }
+  .dg-label.end { text-anchor: end; }
+
+  /* Interactive node hover-trace highlighting (activated by JS) */
+  .dg-dim { opacity: 0.30; }
+  .dg-lit { opacity: 1 !important; }
+  path.dg-edge.dg-lit { stroke: var(--agent); stroke-width: 1.9; }
+  polygon.dg-head.dg-lit { fill: var(--agent); }
+  text.dg-label.dg-lit { fill: var(--ink); font-weight: 600; }
+
+  /* Inline shape key bar */
+  .dg-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: var(--ink-2);
+  }
+
+  .lg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .lg-item svg { display: block; flex-shrink: 0; }
+
+  figure.diagram figcaption {
+    margin: 0;
+    padding: 11px 16px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  /* Hover export toolbar (injected by inline JS outside sandboxed preview) */
+  .dg-export {
+    position: absolute;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: translateY(-2px);
+    transition: opacity var(--ease), transform var(--ease);
+    z-index: 4;
+  }
+
+  figure.diagram:hover .dg-export,
+  figure.diagram:focus-within .dg-export,
+  .dg-export.is-busy {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (hover: none) {
+    .dg-export { opacity: 0.94; transform: none; }
+  }
+
+  .dg-export-btn {
+    padding: 3px 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background var(--ease), color var(--ease);
+  }
+
+  .dg-export-btn:hover {
+    background: var(--surface-muted);
+    color: var(--ink);
+  }
+
+  .dg-export-btn[data-state="done"] {
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  .dg-export-btn[data-state="err"] {
+    background: var(--agent-tint);
+    color: var(--agent-ink);
+  }
+
+  /* Lightbox modal for Expand */
+  .dg-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    background: rgba(24, 23, 22, 0.86);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .dg-lightbox[hidden] { display: none; }
+
+  .dg-lb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .dg-lb-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dg-lb-btn {
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: background var(--ease);
+  }
+
+  .dg-lb-btn:hover { background: var(--surface-muted); }
+
+  .dg-lb-stage {
+    flex: 1;
+    overflow: auto;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    background-color: var(--surface-mat);
+    background-image: radial-gradient(var(--dot) 0.95px, transparent 0.95px);
+    background-size: 16px 16px;
+  }
+
+  .dg-lb-stage svg {
+    display: block;
+    height: auto;
+    max-width: none;
+  }
+
+  /* Structured narrative components */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .cards-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 720px) {
+    .cards-grid,
+    .cards-grid.cols-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .card.warm {
+    background-color: var(--surface-warm);
+    background-image: var(--paper-grain);
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .card-tag.agent { color: var(--agent-ink); }
+  .card-tag.accent { color: var(--hue); }
+
+  .card h3,
+  .card h4 {
+    margin: 0 0 6px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--ink);
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.54;
+    color: var(--ink-2);
+  }
+
+  .card p + p { margin-top: 8px; }
+
+  /* Step flow strip */
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+    counter-reset: flowstep;
+  }
+
+  .flow-step {
+    position: relative;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface-mat);
+  }
+
+  .flow-k {
+    display: block;
+    margin-bottom: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--hue);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .flow-step h4 {
+    margin: 0 0 4px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .flow-step p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.48;
+    color: var(--ink-2);
+  }
+
+  /* Numbered architectural ground rules / invariants */
+  ol.rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+    border-top: 1px solid var(--line);
+    max-width: none;
+  }
+
+  ol.rules-list li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .rule-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule-body strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .rule-body p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.54;
+    color: var(--ink-2);
+    max-width: 66ch;
+  }
+
+  /* Warm callout note */
+  .callout {
+    margin: 20px 0;
+    padding: 15px 18px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--hue);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background-color: var(--surface-warm);
+    background-image: var(--paper-grain);
+    font-size: 0.92rem;
+  }
+
+  .callout.warn {
+    border-left-color: var(--warn);
+    background-color: var(--warn-bg);
+  }
+
+  .callout-title {
+    margin: 0 0 6px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .callout p {
+    margin: 0 0 8px;
+    color: var(--ink-2);
+    max-width: 68ch;
+  }
+
+  .callout ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--ink-2);
+  }
+
+  .callout li + li { margin-top: 4px; }
+  .callout > :last-child { margin-bottom: 0; }
+
+  /* Clean data tables */
+  .table-wrap {
+    margin: 20px 0;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+    line-height: 1.48;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  th {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    background: var(--surface-mat);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Code blocks */
+  pre {
+    margin: 18px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--code-bg);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.56;
+    color: var(--ink);
+  }
+
+  pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  /* Build specification & prompt panel */
+  .prompt-panel {
+    background-color: var(--surface-warm);
+    background-image: var(--paper-grain);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 3.2vw, 28px);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .prompt-panel h3 {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .prompt-panel > p {
+    margin: 0 0 14px;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    max-width: 64ch;
+  }
+
+  ul.prompt-meta {
+    margin: 0 0 18px;
+    padding-left: 1.2rem;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+    columns: 1;
+  }
+
+  @media (min-width: 640px) {
+    ul.prompt-meta { columns: 2; column-gap: 24px; }
+  }
+
+  ul.prompt-meta li {
+    break-inside: avoid;
+    margin-bottom: 5px;
+  }
+
+  .prompt-panel .hero-actions {
+    margin-top: 0;
+  }
+
+  details.prompt-preview {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  details.prompt-preview summary {
+    padding: 11px 15px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  details.prompt-preview summary::-webkit-details-marker { display: none; }
+
+  details.prompt-preview summary::after {
+    content: "Show";
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  details.prompt-preview[open] summary::after { content: "Hide"; }
+
+  details.prompt-preview[open] summary {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-mat);
+  }
+
+  .prompt-preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 15px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--code-bg);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  pre.prompt-code {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    max-height: 560px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.78rem;
+    line-height: 1.58;
+  }
+
+  /* Footer */
+  .doc-foot {
+    margin-top: 52px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--ink-3);
+  }
+
+  .doc-foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 18px;
+  }
+
+  .static-hint {
+    margin: 8px 0 0;
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+
+  .static-hint[hidden] { display: none; }
+
+  /* Index page cards (used by /workspace/_zo-plans/index.html) */
+  .plan-index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .plan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color var(--ease), background var(--ease), transform var(--ease);
+  }
+
+  .plan-card:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+
+  .plan-card h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .plan-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.48;
+    color: var(--ink-2);
+    flex: 1;
+  }
+
+  .plan-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media print {
+    html, body { background: #ffffff !important; color: #2a2928 !important; }
+    .doc-tools, .dg-export, .btn-primary, .btn-ghost, .static-hint, nav.toc { display: none !important; }
+    .page { max-width: none; padding: 0; }
+    .paper-sheet, .prompt-panel, figure.diagram, .card { box-shadow: none; break-inside: avoid; }
+    pre.prompt-code { max-height: none; }
+  }
+</style>
+</head>
+<body class="tone-{{TONE}}">
+
+<main class="page">
+  <div class="doc-bar">
+    <span class="doc-brand">
+      {{DOC_BAR_LEFT}}
+    </span>
+    <div class="doc-tools" data-theme-slot></div>
+  </div>
+
+  <header class="paper-sheet">
+    <!-- Subtle feathered cut-paper drafting corner motif -->
+    <svg class="paper-ornament" aria-hidden="true" viewBox="0 0 240 180" fill="none">
+      <line x1="20" y1="36" x2="240" y2="36" stroke="var(--paper-bone-2)" stroke-width="1" stroke-opacity="0.7"/>
+      <line x1="156" y1="0" x2="156" y2="160" stroke="var(--paper-bone-2)" stroke-width="1" stroke-opacity="0.7"/>
+      <circle cx="156" cy="36" r="52" stroke="var(--paper-bone-2)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.75"/>
+      <rect x="168" y="48" width="44" height="28" rx="6" fill="var(--paper-bone)" stroke="var(--paper-bone-2)" stroke-width="1"/>
+      <circle cx="156" cy="36" r="10" fill="var(--paper-bone-2)" fill-opacity="0.75"/>
+      <circle cx="156" cy="36" r="3.5" fill="var(--hue)" fill-opacity="0.55"/>
+    </svg>
+
+    <div class="hero-content">
+      <p class="hero-meta">
+        <span class="status-pill" data-status="{{STATUS_KEY}}"><span class="status-dot"></span>{{STATUS_LABEL}}</span>
+        <span class="eyebrow-label">{{EYEBROW_LABEL}}</span>
+        <span class="doc-sep" aria-hidden="true">·</span>
+        <time datetime="{{UPDATED_ISO}}">{{UPDATED_ISO}}</time>
+      </p>
+      <h1>{{PAGE_TITLE}}</h1>
+      <p class="lede">{{LEDE_PARAGRAPH}}</p>
+
+      <div class="hero-actions">{{HERO_ACTIONS}}</div>
+
+      {{SPEC_STRIP_HTML}}
+    </div>
+  </header>
+
+  {{TOC_HTML}}
+
+  {{BODY_SECTIONS}}
+
+  {{BUILD_SPEC_SECTION}}
+
+  <footer class="doc-foot">
+    <div class="doc-foot-row">
+      <span>Saved in Knowledge at <code>{{CANONICAL_PATH}}</code></span>
+      <span>{{FOOTER_RIGHT}}</span>
+    </div>
+    <p class="static-hint" data-static-hint>Viewing inline in Knowledge preview. Download this HTML file and open it in a browser (or mount <code>_zo-plans/</code> on a private authenticated Zo Website) for interactive diagram zoom, 2× PNG/SVG export, and one-click prompt copy.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  root.classList.add("has-js");
+  const mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const STORAGE_KEY = "zo-plan-theme";
+
+  // Hide static inline-preview hint once progressive enhancement is running
+  document.querySelectorAll("[data-static-hint]").forEach((el) => { el.hidden = true; });
+
+  /* --- 1. Theme rocker (Light / Dark) — injected so DOMPurify leaves zero stray text --- */
+  function effectiveTheme() {
+    const saved = root.getAttribute("data-theme");
+    if (saved === "light" || saved === "dark") return saved;
+    return mqDark && mqDark.matches ? "dark" : "light";
+  }
+
+  function renderThemeButton(btn, mode) {
+    const segs = btn.querySelectorAll(".theme-seg");
+    if (segs.length === 2) {
+      segs[0].classList.toggle("is-on", mode === "light");
+      segs[1].classList.toggle("is-on", mode === "dark");
+    }
+    btn.setAttribute("aria-label", mode === "dark" ? "Theme: Dark. Switch to Light" : "Theme: Light. Switch to Dark");
+  }
+
+  function applyTheme(mode, persist) {
+    if (mode === "light" || mode === "dark") {
+      root.setAttribute("data-theme", mode);
+      if (persist) {
+        try { localStorage.setItem(STORAGE_KEY, mode); } catch (_) {}
+      }
+    }
+    const btn = document.querySelector("[data-theme-toggle]");
+    if (btn) renderThemeButton(btn, effectiveTheme());
+  }
+
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "light" || stored === "dark") root.setAttribute("data-theme", stored);
+  } catch (_) {}
+
+  let themeBtn = document.querySelector("[data-theme-toggle]");
+  const themeSlot = document.querySelector("[data-theme-slot]");
+  if (!themeBtn && themeSlot) {
+    themeBtn = document.createElement("button");
+    themeBtn.type = "button";
+    themeBtn.className = "theme-rocker";
+    themeBtn.setAttribute("data-theme-toggle", "");
+    const segL = document.createElement("span");
+    segL.className = "theme-seg";
+    segL.textContent = "Light";
+    const segD = document.createElement("span");
+    segD.className = "theme-seg";
+    segD.textContent = "Dark";
+    themeBtn.append(segL, segD);
+    themeSlot.appendChild(themeBtn);
+  }
+  if (themeBtn) {
+    renderThemeButton(themeBtn, effectiveTheme());
+    themeBtn.addEventListener("click", () => {
+      applyTheme(effectiveTheme() === "dark" ? "light" : "dark", true);
+    });
+  }
+  if (mqDark && mqDark.addEventListener) {
+    mqDark.addEventListener("change", () => {
+      if (!root.getAttribute("data-theme") && themeBtn) renderThemeButton(themeBtn, effectiveTheme());
+    });
+  }
+
+  /* --- 2. Copy build prompt — injected so DOMPurify leaves zero stray text --- */
+  const promptEl = document.getElementById("prompt-preview-code");
+  const promptText = promptEl ? promptEl.textContent.trim() : "";
+
+  if (promptText) {
+    document.querySelectorAll("[data-copy-slot]").forEach((slot) => {
+      const compact = slot.getAttribute("data-copy-slot") === "compact";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = compact ? "btn-primary compact" : "btn-primary";
+      btn.setAttribute("data-copy-prompt", "");
+      btn.textContent = compact ? "Copy" : "Copy prompt for agent";
+      slot.replaceWith(btn);
+    });
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  document.querySelectorAll("[data-copy-prompt]").forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener("click", async () => {
+      if (!promptText) return;
+      const ok = await copyText(promptText);
+      btn.setAttribute("data-state", ok ? "done" : "err");
+      btn.textContent = ok ? "Copied to clipboard" : "Copy failed — expand below";
+      setTimeout(() => {
+        btn.removeAttribute("data-state");
+        btn.textContent = label;
+      }, 2200);
+    });
+  });
+
+  /* --- 3. Interactive node hover-trace ----------------------------------- */
+  const figures = Array.from(document.querySelectorAll("figure.diagram"));
+  for (const fig of figures) {
+    const svg = fig.querySelector(".dg-scroll svg");
+    if (!svg) continue;
+    const nodes = Array.from(svg.querySelectorAll(".dg-node[data-node-id]"));
+    const edges = Array.from(svg.querySelectorAll("[data-from][data-to]"));
+    if (!nodes.length || !edges.length) continue;
+
+    function clearTrace() {
+      svg.querySelectorAll(".dg-dim, .dg-lit").forEach((el) => {
+        el.classList.remove("dg-dim", "dg-lit");
+      });
+    }
+
+    function highlightNode(id) {
+      const linked = new Set([id]);
+      for (const el of edges) {
+        const f = el.getAttribute("data-from");
+        const t = el.getAttribute("data-to");
+        if (f === id || t === id) {
+          linked.add(f);
+          linked.add(t);
+          el.classList.add("dg-lit");
+          el.classList.remove("dg-dim");
+        } else {
+          el.classList.add("dg-dim");
+          el.classList.remove("dg-lit");
+        }
+      }
+      for (const n of nodes) {
+        const nid = n.getAttribute("data-node-id");
+        n.classList.toggle("dg-lit", linked.has(nid));
+        n.classList.toggle("dg-dim", !linked.has(nid));
+      }
+    }
+
+    for (const n of nodes) {
+      const nid = n.getAttribute("data-node-id");
+      n.style.cursor = "default";
+      n.addEventListener("mouseenter", () => highlightNode(nid));
+      n.addEventListener("mouseleave", clearTrace);
+    }
+  }
+
+  if (!figures.length) return;
+
+  /* --- 4. Shared lightbox overlay (Expand + zoom) ------------------------ */
+  const lb = document.createElement("div");
+  lb.className = "dg-lightbox";
+  lb.hidden = true;
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-label", "Expanded schematic");
+  lb.innerHTML =
+    '<div class="dg-lb-bar">' +
+      '<span class="dg-lb-title"></span>' +
+      '<div class="dg-lb-controls">' +
+        '<button type="button" class="dg-lb-btn" data-lb-zoom="-0.25" aria-label="Zoom out">-</button>' +
+        '<button type="button" class="dg-lb-btn" data-lb-reset>100%</button>' +
+        '<button type="button" class="dg-lb-btn" data-lb-zoom="0.25" aria-label="Zoom in">+</button>' +
+        '<button type="button" class="dg-lb-btn" data-lb-close>Close</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="dg-lb-stage"></div>';
+  document.body.appendChild(lb);
+
+  const lbTitle = lb.querySelector(".dg-lb-title");
+  const lbStage = lb.querySelector(".dg-lb-stage");
+  const lbReset = lb.querySelector("[data-lb-reset]");
+  let lbScale = 1;
+  let lbBaseW = 900;
+
+  function setZoom(scale) {
+    lbScale = Math.max(0.5, Math.min(2.5, scale));
+    const svg = lbStage.querySelector("svg");
+    if (svg) svg.style.width = `${Math.round(lbBaseW * lbScale)}px`;
+    lbReset.textContent = `${Math.round(lbScale * 100)}%`;
+  }
+
+  function openLightbox(figure) {
+    const inner = figure.querySelector(".dg-scroll svg");
+    if (!inner) return;
+    const figNum = (figure.querySelector(".dg-fig")?.textContent || "").trim();
+    const figTitle = (figure.querySelector(".dg-title")?.textContent || "").trim();
+    lbTitle.textContent = [figNum, figTitle].filter(Boolean).join(" · ");
+    const clone = inner.cloneNode(true);
+    clone.querySelectorAll(".dg-dim, .dg-lit").forEach((el) => el.classList.remove("dg-dim", "dg-lit"));
+    const wAttr = parseFloat(clone.getAttribute("width") || "0");
+    const vb = (clone.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+    lbBaseW = wAttr || (vb.length === 4 ? vb[2] : 900);
+    lbStage.textContent = "";
+    lbStage.appendChild(clone);
+    lb.hidden = false;
+    const fit = Math.min(1.4, Math.max(0.85, (lbStage.clientWidth - 64) / lbBaseW));
+    setZoom(fit);
+  }
+
+  function closeLightbox() {
+    lb.hidden = true;
+    lbStage.textContent = "";
+  }
+
+  lb.querySelectorAll("[data-lb-zoom]").forEach((b) => {
+    b.addEventListener("click", () => setZoom(lbScale + parseFloat(b.getAttribute("data-lb-zoom"))));
+  });
+  lbReset.addEventListener("click", () => setZoom(1));
+  lb.querySelector("[data-lb-close]").addEventListener("click", closeLightbox);
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target === lbStage) closeLightbox(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLightbox(); });
+
+  /* --- 5. Standalone SVG + 2x Retina PNG export -------------------------- */
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function wrapLines(text, maxWidth, fontSpec) {
+    if (!text) return [];
+    const c = document.createElement("canvas");
+    const ctx = c.getContext("2d");
+    if (!ctx) return [text];
+    ctx.font = fontSpec;
+    const words = text.split(/\s+/).filter(Boolean);
+    const out = [];
+    let cur = "";
+    for (const w of words) {
+      const next = cur ? `${cur} ${w}` : w;
+      if (ctx.measureText(next).width > maxWidth && cur) {
+        out.push(cur);
+        cur = w;
+      } else {
+        cur = next;
+      }
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function slugForFigure(figure) {
+    const fig = (figure.querySelector(".dg-fig")?.textContent || "figure").trim();
+    const title = (figure.querySelector(".dg-title")?.textContent || document.title || "").trim();
+    const suffix = effectiveTheme() === "dark" ? "-dark" : "";
+    const base = `${fig}-${title}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return `${(base || "zo-diagram").slice(0, 72)}${suffix}`;
+  }
+
+  function buildStandaloneSvg(figure) {
+    const inner = figure.querySelector(".dg-scroll svg");
+    if (!inner) throw new Error("No SVG found");
+
+    const cs = getComputedStyle(figure);
+    const tok = (name, fb) => (cs.getPropertyValue(name) || "").trim() || fb;
+    const t = {
+      surface: tok("--surface", "#ffffff"),
+      mat: tok("--surface-mat", "#f8f8f8"),
+      warm: tok("--surface-warm", "#f4f1ec"),
+      bone: tok("--paper-bone", "#ece7de"),
+      ink: tok("--ink", "#2a2928"),
+      ink2: tok("--ink-2", "#5f5b56"),
+      line: tok("--line", "rgba(42,41,40,0.10)"),
+      lineStrong: tok("--line-strong", "rgba(42,41,40,0.24)"),
+      dot: tok("--dot", "rgba(42,41,40,0.12)"),
+      edge: tok("--edge", "#4e4a45"),
+      edgeSoft: tok("--edge-soft", "#857f78"),
+      agent: tok("--agent", "#c94a29"),
+      agentInk: tok("--agent-ink", "#a6371b"),
+      agentTint: tok("--agent-tint", "rgba(201,74,41,0.06)"),
+      hue: tok("--hue", "#4e4b47"),
+      sans: '"Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+    };
+
+    let svgW = parseFloat(inner.getAttribute("width") || "0");
+    let svgH = parseFloat(inner.getAttribute("height") || "0");
+    const vb = (inner.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) {
+      if (!svgW) svgW = vb[2];
+      if (!svgH) svgH = vb[3];
+    }
+    if (!svgW || !svgH) {
+      const rect = inner.getBoundingClientRect();
+      svgW = Math.ceil(rect.width) || 832;
+      svgH = Math.ceil(rect.height) || 280;
+    }
+
+    const figNum = (figure.querySelector(".dg-fig")?.textContent || "").trim().toUpperCase();
+    const figTitle = (figure.querySelector(".dg-title")?.textContent || "").trim();
+    const hasHead = Boolean(figNum || figTitle);
+
+    const padX = 28;
+    const padY = 22;
+    const plateW = Math.max(Math.round(figure.getBoundingClientRect().width), Math.ceil(svgW) + padX * 2, 720);
+    const headH = hasHead ? 42 : 0;
+    const wellH = Math.ceil(svgH) + padY * 2;
+
+    const capText = (figure.querySelector("figcaption")?.textContent || "").replace(/\s+/g, " ").trim();
+    const capLines = wrapLines(capText, plateW - 40, `400 13px ${t.sans}`);
+    const capLineH = 20;
+    const capH = capLines.length ? 22 + capLines.length * capLineH : 0;
+    const totalH = headH + wellH + capH;
+
+    const exportCss = `
+      .exp-badge { font-family: ${t.mono}; font-size: 10.5px; font-weight: 600; letter-spacing: 0.9px; fill: ${t.agentInk}; }
+      .exp-title { font-family: ${t.sans}; font-size: 13px; font-weight: 500; fill: ${t.ink}; }
+      .exp-cap { font-family: ${t.sans}; font-size: 13px; font-weight: 400; fill: ${t.ink2}; }
+      .dg-zone rect { fill: ${t.warm}; fill-opacity: 0.55; stroke: ${t.lineStrong}; stroke-width: 1; stroke-dasharray: 4 3; }
+      .dg-zone text { fill: ${t.ink2}; font-family: ${t.mono}; font-size: 9.8px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; }
+      .dg-node .dg-shape { fill: ${t.surface}; stroke: ${t.lineStrong}; stroke-width: 1.2; }
+      .dg-node text { fill: ${t.ink}; font-family: ${t.sans}; font-size: 12px; font-weight: 500; text-anchor: middle; }
+      .dg-node text.sub { fill: ${t.ink2}; font-family: ${t.sans}; font-size: 10.2px; font-weight: 400; }
+      .dg-actor .dg-shape { fill: ${t.bone}; stroke: ${t.edgeSoft}; stroke-width: 1.15; }
+      .dg-step .dg-shape { fill: ${t.surface}; stroke: ${t.edge}; stroke-width: 1.2; }
+      .dg-agent .dg-shape { fill: ${t.surface}; stroke: ${t.agent}; stroke-width: 1.6; }
+      .dg-agent .dg-agent-bar { fill: ${t.agent}; stroke: none; }
+      .dg-choice .dg-shape { fill: ${t.warm}; stroke: ${t.edge}; stroke-width: 1.25; }
+      .dg-store .dg-shape { fill: ${t.surface}; stroke: ${t.edge}; stroke-width: 1.2; }
+      .dg-store .dg-store-cap { fill: ${t.ink}; stroke: none; }
+      .dg-system .dg-shape { fill: ${t.surface}; stroke: ${t.edge}; stroke-width: 1.2; }
+      .dg-system .dg-sys-bar { fill: ${t.hue}; stroke: none; }
+      .dg-edge { fill: none; stroke: ${t.edge}; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+      .dg-edge.dashed { stroke: ${t.edgeSoft}; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .dg-head { fill: ${t.edge}; }
+      .dg-head.dashed { fill: ${t.edgeSoft}; }
+      .dg-label { fill: ${t.ink2}; font-family: ${t.mono}; font-size: 9.8px; font-weight: 500; text-anchor: middle; paint-order: stroke; stroke: ${t.mat}; stroke-width: 5px; stroke-linejoin: round; }
+      .dg-label.start { text-anchor: start; }
+      .dg-label.end { text-anchor: end; }
+    `;
+
+    const clone = inner.cloneNode(true);
+    clone.querySelectorAll(".dg-dim, .dg-lit").forEach((el) => el.classList.remove("dg-dim", "dg-lit"));
+    clone.setAttribute("x", String(Math.round((plateW - svgW) / 2)));
+    clone.setAttribute("y", String(headH + padY));
+    clone.setAttribute("width", String(svgW));
+    clone.setAttribute("height", String(svgH));
+    if (!clone.getAttribute("viewBox")) clone.setAttribute("viewBox", `0 0 ${svgW} ${svgH}`);
+    const innerXml = new XMLSerializer().serializeToString(clone);
+
+    const badgeW = figNum ? Math.max(46, figNum.length * 7.4 + 14) : 0;
+    const headXml = hasHead
+      ? `<rect x="0" y="0" width="${plateW}" height="${headH}" fill="${t.surface}"/>` +
+        (figNum
+          ? `<rect x="18" y="11" width="${badgeW}" height="20" rx="4" fill="${t.agentTint}"/>` +
+            `<text class="exp-badge" x="${18 + badgeW / 2}" y="25" text-anchor="middle">${escapeXml(figNum)}</text>`
+          : "") +
+        (figTitle
+          ? `<text class="exp-title" x="${figNum ? 28 + badgeW : 18}" y="25.5">${escapeXml(figTitle)}</text>`
+          : "") +
+        `<line x1="0" y1="${headH}" x2="${plateW}" y2="${headH}" stroke="${t.line}" stroke-width="1"/>`
+      : "";
+
+    const capY = headH + wellH;
+    const capXml = capH
+      ? `<rect x="0" y="${capY}" width="${plateW}" height="${capH}" fill="${t.surface}"/>` +
+        `<line x1="0" y1="${capY}" x2="${plateW}" y2="${capY}" stroke="${t.line}" stroke-width="1"/>` +
+        capLines.map((ln, i) => `<text class="exp-cap" x="18" y="${capY + 24 + i * capLineH}">${escapeXml(ln)}</text>`).join("")
+      : "";
+
+    const svgText =
+      `<?xml version="1.0" encoding="UTF-8"?>\n` +
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${plateW}" height="${totalH}" viewBox="0 0 ${plateW} ${totalH}">` +
+      `<defs>` +
+      `<style><![CDATA[${exportCss}]]></style>` +
+      `<pattern id="zo-exp-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.95" fill="${t.dot}"/></pattern>` +
+      `<clipPath id="zo-exp-clip"><rect x="0" y="0" width="${plateW}" height="${totalH}" rx="10"/></clipPath>` +
+      `</defs>` +
+      `<g clip-path="url(#zo-exp-clip)">` +
+      `<rect x="0" y="0" width="${plateW}" height="${totalH}" fill="${t.surface}"/>` +
+      headXml +
+      `<rect x="0" y="${headH}" width="${plateW}" height="${wellH}" fill="${t.mat}"/>` +
+      `<rect x="0" y="${headH}" width="${plateW}" height="${wellH}" fill="url(#zo-exp-dots)"/>` +
+      innerXml +
+      capXml +
+      `</g>` +
+      `<rect x="0.5" y="0.5" width="${plateW - 1}" height="${totalH - 1}" rx="10" fill="none" stroke="${t.lineStrong}" stroke-width="1"/>` +
+      `</svg>`;
+
+    return { svgText, width: plateW, height: totalH };
+  }
+
+  function svgToPngBlob(svgText, width, height, scale) {
+    return new Promise((resolve, reject) => {
+      const bytes = new TextEncoder().encode(svgText);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      const img = new Image();
+      img.decoding = "sync";
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(width * scale);
+          canvas.height = Math.round(height * scale);
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return reject(new Error("Canvas unavailable"));
+          ctx.scale(scale, scale);
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("PNG encoding failed"))), "image/png");
+        } catch (err) {
+          reject(err);
+        }
+      };
+      img.onerror = () => reject(new Error("SVG load failed"));
+      img.src = `data:image/svg+xml;base64,${btoa(bin)}`;
+    });
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  function flash(btn, text, state) {
+    const orig = btn.getAttribute("data-orig") || btn.textContent;
+    btn.setAttribute("data-orig", orig);
+    btn.textContent = text;
+    btn.setAttribute("data-state", state);
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.removeAttribute("data-state");
+    }, 1500);
+  }
+
+  const canCopyPng = Boolean(navigator.clipboard && window.ClipboardItem && window.isSecureContext);
+
+  for (const figure of figures) {
+    const bar = document.createElement("div");
+    bar.className = "dg-export";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Inspect or export figure");
+
+    const mkBtn = (label, title) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dg-export-btn";
+      b.textContent = label;
+      b.title = title;
+      return b;
+    };
+
+    const expandBtn = mkBtn("Expand", "Inspect diagram full screen");
+    const pngBtn = mkBtn("PNG", "Download 2× Retina PNG");
+    const copyBtn = mkBtn("Copy", "Copy 2× PNG to clipboard");
+    const svgBtn = mkBtn("SVG", "Download standalone SVG");
+
+    bar.append(expandBtn, pngBtn);
+    if (canCopyPng) bar.append(copyBtn);
+    bar.append(svgBtn);
+    figure.appendChild(bar);
+
+    const head = figure.querySelector(".dg-head-bar");
+    const placeBar = () => { bar.style.top = `${head ? head.offsetHeight + 8 : 8}px`; };
+    placeBar();
+    if (head && window.ResizeObserver) new ResizeObserver(placeBar).observe(head);
+
+    expandBtn.addEventListener("click", () => openLightbox(figure));
+
+    async function runExport(btn, mode) {
+      bar.classList.add("is-busy");
+      try {
+        const { svgText, width, height } = buildStandaloneSvg(figure);
+        const slug = slugForFigure(figure);
+        if (mode === "svg") {
+          downloadBlob(new Blob([svgText], { type: "image/svg+xml;charset=utf-8" }), `${slug}.svg`);
+          flash(btn, "Saved", "done");
+        } else {
+          const blob = await svgToPngBlob(svgText, width, height, 2);
+          if (mode === "copy") {
+            try {
+              await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+              flash(btn, "Copied", "done");
+            } catch (_) {
+              downloadBlob(blob, `${slug}.png`);
+              flash(btn, "Saved", "done");
+            }
+          } else {
+            downloadBlob(blob, `${slug}.png`);
+            flash(btn, "Saved", "done");
+          }
+        }
+      } catch (_) {
+        flash(btn, "Err", "err");
+      } finally {
+        bar.classList.remove("is-busy");
+      }
+    }
+
+    pngBtn.addEventListener("click", () => runExport(pngBtn, "png"));
+    copyBtn.addEventListener("click", () => runExport(copyBtn, "copy"));
+    svgBtn.addEventListener("click", () => runExport(svgBtn, "svg"));
+  }
+})();
+</script>
+</body>
+</html>

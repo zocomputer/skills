@@ -147,5 +147,6 @@ Every unattended, scheduled, or iterative system should include:
   under a shared project tag (after checking `zo.tag.list` for workspace
   conventions) so discovery, cost attribution, maintenance, and teardown stay
   clean.
-- **Observability:** Rely on `zo.logs` trace trees and `zo.activity.list`
-  rather than ad-hoc log scraping to diagnose multi-hop failures.
+- **Observability:** Rely on `zo.logs` trace trees (`zo.logs.query`,
+  `zo.logs.get_trace`, `zo.logs.query_aggregate`, and `zo.logs.write`) rather
+  than ad-hoc log scraping to diagnose multi-hop failures.
