@@ -47,12 +47,12 @@ inline `<svg>`, `<details>`/`<summary>`, `#fragment` links, and `data:` images).
 `references/plan-template.html` is designed so **one file works cleanly in both
 places**:
 
-- **Inline in Knowledge preview (zero JS):** Full typography, subtle warm paper
-  hero and prompt cards, recessed dot-grid SVG diagrams, shape legend, jump-link
-  navigation, tables, callouts, and the complete build specification inside an
-  expandable `<details><pre id="prompt-preview-code">` block. Because JS-only
-  controls are mounted from empty slot spans (not static `<button>` tags whose
-  label text DOMPurify would leave behind), zero dead or stray button text
+- **Inline in Knowledge preview (zero JS):** Full typography, subtle neutral
+  paper hero and prompt cards, recessed dot-grid SVG diagrams, shape legend,
+  jump-link navigation, tables, callouts, and the complete build specification
+  inside an expandable `<details><pre id="prompt-preview-code">` block. Because
+  JS-only controls are mounted from empty slot spans (not static `<button>` tags
+  whose label text DOMPurify would leave behind), zero dead or stray button text
   appears inline.
 - **Downloaded and opened locally, or served via an optional private Website
   (JS active):** Automatically enables the **Light / Dark** toggle, node
@@ -133,9 +133,9 @@ judgment at a glance:
 
 | `kind` | Shape | Use only for |
 | --- | --- | --- |
-| `actor` | Warm bone pill | People, external services, webhooks, schedules, or terminal halt states |
+| `actor` | Neutral grey pill | People, external services, webhooks, schedules, or terminal halt states |
 | `step` | Clean rounded card | Deterministic code: Functions, Workflows, Machines, fixed parsers |
-| `agent` | Terracotta border + left bar | **Only** where an AI model reasons, judges, writes, or triages |
+| `agent` | International Orange border + left bar | **Only** where an AI model reasons, judges, writes, or triages |
 | `choice` | Chamfered hexagon | Fixed yes/no checks, spend gates, deterministic routing branches |
 | `store` | Dark top cap card | Durable state: Postgres databases, Knowledge folders, locked vaults, Tasks |
 | `system` | Accent left bar | Named external platform or sibling workspace subsystem |
@@ -156,9 +156,10 @@ Layout discipline:
   `"hv"`, `"vh"`, `"fork"`, `"over"`, `"under"`), `"labelSide"` (`"auto"`,
   `"top"`, `"bottom"`, `"left"`, `"right"`), or swap row/column assignments
   until `--strict` reports zero warnings.
-- Choose one subtle domain `tone`: `slate` (default/shared infra), `cobalt`
-  (data/analytics/research), `teal` (customers/support/ops), `amber`
-  (finance/governance/alerts), or `terracotta` (creative/shipping/builds).
+- Choose one subtle subsystem `tone`: `slate` (default/shared infra), `cobalt`
+  (data/analytics/research), `teal` (customers/support/ops), `indigo`
+  (governance/reasoning), or `orange` (shipping/builds). AI agent nodes always
+  use crisp International Orange (`#ff4f00` light / `#ff6924` dark).
 - **One figure, one claim.** Every `<figure>` gets a one-sentence plain-English
   `caption` stating the operational takeaway.
 

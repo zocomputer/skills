@@ -208,7 +208,7 @@ so every workspace gets a consistent, legible design:
   `references/plan-template.html` directly using the grid rules in
   `references/plan-page-guide.md`.
 - **Clean inline preview + full exportability:** Knowledge's HTML preview
-  sandbox renders all typography, subtle warm paper styling, inline SVGs,
+  sandbox renders all typography, crisp neutral paper styling, inline SVGs,
   jump links, and the expandable build spec while stripping `<script>` and
   `<button>`. The exact same file automatically unlocks **Light / Dark**
   switching, node **hover-trace**, **Expand** zoom lightbox, **2× PNG / Copy

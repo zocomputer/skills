@@ -10,53 +10,55 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   :root {
-    /* Zo design system 1.2.0 palette (neutral grey mats, warm ink & subtle paper) */
+    /* Pure neutral surfaces + International Orange accent (O1) */
     --bg: #ffffff;
     --surface: #ffffff;
-    --surface-hover: #f9f8f6;
+    --surface-hover: #f7f7f7;
     --surface-mat: #f8f8f8;
-    --surface-muted: #f4f4f4;
-    --surface-warm: #f4f1ec;
-    --paper-bone: #ece7de;
-    --paper-bone-2: #ded7ca;
-    --code-bg: #f6f5f2;
+    --surface-muted: #f2f2f2;
+    --surface-warm: #f6f6f6;
+    --paper-bone: #efefef;
+    --paper-bone-2: #d6d6d6;
+    --code-bg: #f5f5f5;
 
-    --ink: #2a2928;
-    --ink-2: #5f5b56;
-    --ink-3: #78736c;
+    --ink: #171717;
+    --ink-2: #575757;
+    --ink-3: #767676;
     --on-inverse: #ffffff;
 
-    --line: rgba(42, 41, 40, 0.10);
-    --line-soft: rgba(42, 41, 40, 0.06);
-    --line-strong: rgba(42, 41, 40, 0.24);
-    --link-underline: #95918c;
-    --dot: rgba(42, 41, 40, 0.12);
+    --line: rgba(0, 0, 0, 0.10);
+    --line-soft: rgba(0, 0, 0, 0.06);
+    --line-strong: rgba(0, 0, 0, 0.24);
+    --link-underline: #9a9a9a;
+    --dot: rgba(0, 0, 0, 0.12);
 
     /* Semantic schematic tokens */
-    --edge: #4e4a45;
-    --edge-soft: #857f78;
-    --agent: #c94a29;
-    --agent-ink: #a6371b;
-    --agent-tint: rgba(201, 74, 41, 0.06);
-    --warn: #945d14;
-    --warn-bg: #f9f3e7;
-    --ok: #1f6f67;
-    --ok-bg: #eaf4f2;
+    --edge: #454545;
+    --edge-soft: #8a8a8a;
+    --actor-stroke: #bdbdbd;
+    --choice-fill: #ececec;
+    --agent: #ff4f00;
+    --agent-ink: #c23b00;
+    --agent-tint: #fff0e8;
+    --warn: #ff4f00;
+    --warn-bg: #fff5ef;
+    --ok: #15803d;
+    --ok-bg: #eaf7ee;
 
-    /* Domain accent tones */
-    --tone-slate: #4e4b47;
-    --tone-cobalt: #4771a5;
-    --tone-teal: #1f6f67;
-    --tone-amber: #9c6514;
-    --tone-terracotta: #bb745e;
+    /* Domain accent tones (for named subsystem bars & subtle cues) */
+    --tone-slate: #5c6470;
+    --tone-cobalt: #3563a8;
+    --tone-teal: #0f766e;
+    --tone-indigo: #4a44c8;
+    --tone-orange: #ff4f00;
     --hue: var(--tone-slate);
 
     /* Elevation & geometry */
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
-    --shadow-paper: 0 1px 0 rgba(42, 41, 40, 0.04), 0 8px 24px -16px rgba(42, 41, 40, 0.12);
-    --shadow-plate: 0 1px 2px rgba(42, 41, 40, 0.03);
+    --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 24px -16px rgba(0, 0, 0, 0.10);
+    --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.03);
     --ease: 180ms cubic-bezier(0.2, 0.85, 0.2, 1);
 
     /* Typography — aligns with Zo Cloud (Hanken Grotesk when available, crisp system fallback) */
@@ -64,7 +66,7 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
     /* Subtle paper grain tile (inline data URI so zero external fetches are needed) */
-    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
 
     color-scheme: light;
   }
@@ -72,95 +74,99 @@
   .tone-slate { --hue: var(--tone-slate); }
   .tone-cobalt { --hue: var(--tone-cobalt); }
   .tone-teal { --hue: var(--tone-teal); }
-  .tone-amber { --hue: var(--tone-amber); }
-  .tone-terracotta { --hue: var(--tone-terracotta); }
+  .tone-indigo { --hue: var(--tone-indigo); }
+  .tone-orange { --hue: var(--tone-orange); }
 
   @media (prefers-color-scheme: dark) {
     html:not([data-theme="light"]) {
-      --bg: #232221;
-      --surface: #282725;
-      --surface-hover: #302e2c;
-      --surface-mat: #2a2a2a;
-      --surface-muted: #32312f;
-      --surface-warm: #2c2a28;
-      --paper-bone: #363431;
-      --paper-bone-2: #46433e;
-      --code-bg: #1d1c1b;
+      --bg: #171717;
+      --surface: #202020;
+      --surface-hover: #282828;
+      --surface-mat: #1d1d1d;
+      --surface-muted: #292929;
+      --surface-warm: #212121;
+      --paper-bone: #2b2b2b;
+      --paper-bone-2: #3d3d3d;
+      --code-bg: #121212;
 
-      --ink: #f1f1f1;
-      --ink-2: #c4c4c4;
-      --ink-3: #929292;
-      --on-inverse: #2a2928;
+      --ink: #f2f2f2;
+      --ink-2: #bdbdbd;
+      --ink-3: #8c8c8c;
+      --on-inverse: #171717;
 
-      --line: rgba(241, 241, 241, 0.14);
-      --line-soft: rgba(241, 241, 241, 0.08);
-      --line-strong: rgba(241, 241, 241, 0.30);
-      --link-underline: #868686;
-      --dot: rgba(241, 241, 241, 0.12);
+      --line: rgba(255, 255, 255, 0.13);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.28);
+      --link-underline: #7a7a7a;
+      --dot: rgba(255, 255, 255, 0.12);
 
-      --edge: #c9c6c1;
-      --edge-soft: #8e8a84;
-      --agent: #e06a4a;
-      --agent-ink: #f0896b;
-      --agent-tint: rgba(224, 106, 74, 0.10);
-      --warn: #e0a854;
-      --warn-bg: #342c21;
-      --ok: #5bb5ac;
-      --ok-bg: #223230;
+      --edge: #c7c7c7;
+      --edge-soft: #858585;
+      --actor-stroke: #5c5c5c;
+      --choice-fill: #2a2a2a;
+      --agent: #ff6924;
+      --agent-ink: #ff8c54;
+      --agent-tint: rgba(255, 105, 36, 0.14);
+      --warn: #ff6924;
+      --warn-bg: #291e19;
+      --ok: #4ade80;
+      --ok-bg: #182b1f;
 
-      --tone-slate: #b5b2ac;
-      --tone-cobalt: #72a2dc;
-      --tone-teal: #57afa6;
-      --tone-amber: #d8a14c;
-      --tone-terracotta: #c78f7a;
+      --tone-slate: #8f98a6;
+      --tone-cobalt: #6da1e6;
+      --tone-teal: #4bb8ae;
+      --tone-indigo: #8884f0;
+      --tone-orange: #ff6924;
 
-      --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.25), 0 10px 28px -18px rgba(0, 0, 0, 0.55);
-      --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.30), 0 10px 28px -18px rgba(0, 0, 0, 0.65);
+      --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.30);
 
       color-scheme: dark;
     }
   }
 
   html[data-theme="dark"] {
-    --bg: #232221;
-    --surface: #282725;
-    --surface-hover: #302e2c;
-    --surface-mat: #2a2a2a;
-    --surface-muted: #32312f;
-    --surface-warm: #2c2a28;
-    --paper-bone: #363431;
-    --paper-bone-2: #46433e;
-    --code-bg: #1d1c1b;
+    --bg: #171717;
+    --surface: #202020;
+    --surface-hover: #282828;
+    --surface-mat: #1d1d1d;
+    --surface-muted: #292929;
+    --surface-warm: #212121;
+    --paper-bone: #2b2b2b;
+    --paper-bone-2: #3d3d3d;
+    --code-bg: #121212;
 
-    --ink: #f1f1f1;
-    --ink-2: #c4c4c4;
-    --ink-3: #929292;
-    --on-inverse: #2a2928;
+    --ink: #f2f2f2;
+    --ink-2: #bdbdbd;
+    --ink-3: #8c8c8c;
+    --on-inverse: #171717;
 
-    --line: rgba(241, 241, 241, 0.14);
-    --line-soft: rgba(241, 241, 241, 0.08);
-    --line-strong: rgba(241, 241, 241, 0.30);
-    --link-underline: #868686;
-    --dot: rgba(241, 241, 241, 0.12);
+    --line: rgba(255, 255, 255, 0.13);
+    --line-soft: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.28);
+    --link-underline: #7a7a7a;
+    --dot: rgba(255, 255, 255, 0.12);
 
-    --edge: #c9c6c1;
-    --edge-soft: #8e8a84;
-    --agent: #e06a4a;
-    --agent-ink: #f0896b;
-    --agent-tint: rgba(224, 106, 74, 0.10);
-    --warn: #e0a854;
-    --warn-bg: #342c21;
-    --ok: #5bb5ac;
-    --ok-bg: #223230;
+    --edge: #c7c7c7;
+    --edge-soft: #858585;
+    --actor-stroke: #5c5c5c;
+    --choice-fill: #2a2a2a;
+    --agent: #ff6924;
+    --agent-ink: #ff8c54;
+    --agent-tint: rgba(255, 105, 36, 0.14);
+    --warn: #ff6924;
+    --warn-bg: #291e19;
+    --ok: #4ade80;
+    --ok-bg: #182b1f;
 
-    --tone-slate: #b5b2ac;
-    --tone-cobalt: #72a2dc;
-    --tone-teal: #57afa6;
-    --tone-amber: #d8a14c;
-    --tone-terracotta: #c78f7a;
+    --tone-slate: #8f98a6;
+    --tone-cobalt: #6da1e6;
+    --tone-teal: #4bb8ae;
+    --tone-indigo: #8884f0;
+    --tone-orange: #ff6924;
 
-    --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.25), 0 10px 28px -18px rgba(0, 0, 0, 0.55);
-    --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.30), 0 10px 28px -18px rgba(0, 0, 0, 0.65);
+    --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.30);
 
     color-scheme: dark;
   }
@@ -326,9 +332,9 @@
     flex-shrink: 0;
   }
 
-  .status-pill[data-status="live"] .status-dot { background: var(--ok); }
+  .status-pill[data-status="live"] .status-dot { background: var(--agent); }
   .status-pill[data-status="proposed"] .status-dot { background: var(--hue); }
-  .status-pill[data-status="in-progress"] .status-dot { background: var(--warn); }
+  .status-pill[data-status="in-progress"] .status-dot { background: var(--agent); }
 
   .eyebrow-label {
     font-family: var(--font-mono);
@@ -476,7 +482,7 @@
 
   nav.toc a:hover {
     color: var(--ink);
-    border-bottom-color: var(--hue);
+    border-bottom-color: var(--agent);
   }
 
   /* Sections — clean vertical single-column cadence */
@@ -701,7 +707,7 @@
 
   .dg-actor .dg-shape {
     fill: var(--paper-bone);
-    stroke: var(--edge-soft);
+    stroke: var(--actor-stroke);
     stroke-width: 1.15;
   }
 
@@ -714,7 +720,7 @@
   .dg-agent .dg-shape {
     fill: var(--surface);
     stroke: var(--agent);
-    stroke-width: 1.6;
+    stroke-width: 1.65;
   }
 
   .dg-agent .dg-agent-bar {
@@ -723,9 +729,9 @@
   }
 
   .dg-choice .dg-shape {
-    fill: var(--surface-warm);
+    fill: var(--choice-fill);
     stroke: var(--edge);
-    stroke-width: 1.25;
+    stroke-width: 1.2;
   }
 
   .dg-store .dg-shape {
@@ -1040,7 +1046,7 @@
     font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: var(--hue);
+    color: var(--agent-ink);
     font-variant-numeric: tabular-nums;
   }
 
@@ -1394,7 +1400,7 @@
   }
 
   @media print {
-    html, body { background: #ffffff !important; color: #2a2928 !important; }
+    html, body { background: #ffffff !important; color: #171717 !important; }
     .doc-tools, .dg-export, .btn-primary, .btn-ghost, .static-hint, nav.toc { display: none !important; }
     .page { max-width: none; padding: 0; }
     .paper-sheet, .prompt-panel, figure.diagram, .card { box-shadow: none; break-inside: avoid; }
@@ -1419,8 +1425,8 @@
       <line x1="156" y1="0" x2="156" y2="160" stroke="var(--paper-bone-2)" stroke-width="1" stroke-opacity="0.7"/>
       <circle cx="156" cy="36" r="52" stroke="var(--paper-bone-2)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.75"/>
       <rect x="168" y="48" width="44" height="28" rx="6" fill="var(--paper-bone)" stroke="var(--paper-bone-2)" stroke-width="1"/>
-      <circle cx="156" cy="36" r="10" fill="var(--paper-bone-2)" fill-opacity="0.75"/>
-      <circle cx="156" cy="36" r="3.5" fill="var(--hue)" fill-opacity="0.55"/>
+      <circle cx="156" cy="36" r="10" fill="var(--paper-bone-2)" fill-opacity="0.65"/>
+      <circle cx="156" cy="36" r="3.8" fill="var(--agent)"/>
     </svg>
 
     <div class="hero-content">
@@ -1735,19 +1741,21 @@
     const t = {
       surface: tok("--surface", "#ffffff"),
       mat: tok("--surface-mat", "#f8f8f8"),
-      warm: tok("--surface-warm", "#f4f1ec"),
-      bone: tok("--paper-bone", "#ece7de"),
-      ink: tok("--ink", "#2a2928"),
-      ink2: tok("--ink-2", "#5f5b56"),
-      line: tok("--line", "rgba(42,41,40,0.10)"),
-      lineStrong: tok("--line-strong", "rgba(42,41,40,0.24)"),
-      dot: tok("--dot", "rgba(42,41,40,0.12)"),
-      edge: tok("--edge", "#4e4a45"),
-      edgeSoft: tok("--edge-soft", "#857f78"),
-      agent: tok("--agent", "#c94a29"),
-      agentInk: tok("--agent-ink", "#a6371b"),
-      agentTint: tok("--agent-tint", "rgba(201,74,41,0.06)"),
-      hue: tok("--hue", "#4e4b47"),
+      warm: tok("--surface-warm", "#f6f6f6"),
+      bone: tok("--paper-bone", "#efefef"),
+      choice: tok("--choice-fill", "#ececec"),
+      actorStroke: tok("--actor-stroke", "#bdbdbd"),
+      ink: tok("--ink", "#171717"),
+      ink2: tok("--ink-2", "#575757"),
+      line: tok("--line", "rgba(0,0,0,0.10)"),
+      lineStrong: tok("--line-strong", "rgba(0,0,0,0.24)"),
+      dot: tok("--dot", "rgba(0,0,0,0.12)"),
+      edge: tok("--edge", "#454545"),
+      edgeSoft: tok("--edge-soft", "#8a8a8a"),
+      agent: tok("--agent", "#ff4f00"),
+      agentInk: tok("--agent-ink", "#c23b00"),
+      agentTint: tok("--agent-tint", "#fff0e8"),
+      hue: tok("--hue", "#5c6470"),
       sans: '"Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
       mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
     };
@@ -1790,11 +1798,11 @@
       .dg-node .dg-shape { fill: ${t.surface}; stroke: ${t.lineStrong}; stroke-width: 1.2; }
       .dg-node text { fill: ${t.ink}; font-family: ${t.sans}; font-size: 12px; font-weight: 500; text-anchor: middle; }
       .dg-node text.sub { fill: ${t.ink2}; font-family: ${t.sans}; font-size: 10.2px; font-weight: 400; }
-      .dg-actor .dg-shape { fill: ${t.bone}; stroke: ${t.edgeSoft}; stroke-width: 1.15; }
+      .dg-actor .dg-shape { fill: ${t.bone}; stroke: ${t.actorStroke}; stroke-width: 1.15; }
       .dg-step .dg-shape { fill: ${t.surface}; stroke: ${t.edge}; stroke-width: 1.2; }
-      .dg-agent .dg-shape { fill: ${t.surface}; stroke: ${t.agent}; stroke-width: 1.6; }
+      .dg-agent .dg-shape { fill: ${t.surface}; stroke: ${t.agent}; stroke-width: 1.65; }
       .dg-agent .dg-agent-bar { fill: ${t.agent}; stroke: none; }
-      .dg-choice .dg-shape { fill: ${t.warm}; stroke: ${t.edge}; stroke-width: 1.25; }
+      .dg-choice .dg-shape { fill: ${t.choice}; stroke: ${t.edge}; stroke-width: 1.2; }
       .dg-store .dg-shape { fill: ${t.surface}; stroke: ${t.edge}; stroke-width: 1.2; }
       .dg-store .dg-store-cap { fill: ${t.ink}; stroke: none; }
       .dg-system .dg-shape { fill: ${t.surface}; stroke: ${t.edge}; stroke-width: 1.2; }

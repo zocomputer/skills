@@ -31,7 +31,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_TEMPLATE = resolve(__dirname, "../references/plan-template.html");
 
 const VALID_KINDS = new Set(["actor", "step", "agent", "choice", "store", "system"]);
-const VALID_TONES = new Set(["slate", "cobalt", "teal", "amber", "terracotta"]);
+const VALID_TONES = new Set(["slate", "cobalt", "teal", "indigo", "orange"]);
 const VALID_ELBOWS = new Set(["auto", "hv", "vh", "fork", "over", "under"]);
 
 const GRID = {
@@ -852,10 +852,10 @@ function renderDiagramSvg(spec, drawing) {
 function renderLegendHtml(kindsUsed) {
   const showSystem = kindsUsed.has("system");
   return `<div class="dg-legend" aria-label="How to read these diagrams">
-  <span class="lg-item"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="6" fill="var(--paper-bone)" stroke="var(--edge-soft)" stroke-width="1.15"/></svg>Trigger, source, or person</span>
+  <span class="lg-item"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="6" fill="var(--paper-bone)" stroke="var(--actor-stroke)" stroke-width="1.15"/></svg>Trigger, source, or person</span>
   <span class="lg-item"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3" fill="var(--surface)" stroke="var(--edge)" stroke-width="1.15"/></svg>Ordinary code</span>
-  <span class="lg-item"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3" fill="var(--surface)" stroke="var(--agent)" stroke-width="1.4"/><path d="M4,1 L5.5,1 L5.5,13 L4,13 Q1,13 1,10 L1,4 Q1,1 4,1 Z" fill="var(--agent)"/></svg>AI agent judgment</span>
-  <span class="lg-item"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><polygon points="5,1 19,1 23,7 19,13 5,13 1,7" fill="var(--surface-warm)" stroke="var(--edge)" stroke-width="1.15"/></svg>Fixed check</span>
+  <span class="lg-item"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3" fill="var(--surface)" stroke="var(--agent)" stroke-width="1.45"/><path d="M4,1 L5.5,1 L5.5,13 L4,13 Q1,13 1,10 L1,4 Q1,1 4,1 Z" fill="var(--agent)"/></svg>AI agent judgment</span>
+  <span class="lg-item"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><polygon points="5,1 19,1 23,7 19,13 5,13 1,7" fill="var(--choice-fill)" stroke="var(--edge)" stroke-width="1.15"/></svg>Fixed check</span>
   <span class="lg-item"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3" fill="var(--surface)" stroke="var(--edge)" stroke-width="1.15"/><path d="M1,4 Q1,1 4,1 L20,1 Q23,1 23,4 L23,4.5 L1,4.5 Z" fill="var(--ink)"/></svg>Database or Knowledge</span>${
     showSystem
       ? `\n  <span class="lg-item"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3" fill="var(--surface)" stroke="var(--edge)" stroke-width="1.15"/><path d="M4,1 L5.5,1 L5.5,13 L4,13 Q1,13 1,10 L1,4 Q1,1 4,1 Z" fill="var(--hue)"/></svg>Named subsystem</span>`
