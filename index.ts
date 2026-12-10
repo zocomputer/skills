@@ -40,6 +40,23 @@ const NON_SKILL_DIRS = new Set([
 ]);
 const ALLOWED_SKILL_DIRS = new Set(["assets", "references", "scripts"]);
 
+const DISPLAY_FILE = "DISPLAY.json";
+const DISPLAY_SPEC_VERSION = "0.2.0";
+const DISPLAY_KNOWN_FIELDS = new Set([
+  "specVersion",
+  "icon",
+  "image",
+  "video",
+  "tags",
+  "integrations",
+  "secrets",
+]);
+const ICON_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SECRET_NAME_PATTERN = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
+const SEMVER_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+const IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
+const VIDEO_EXTENSIONS = new Set([".mp4", ".webm"]);
+
 const NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const toDisplayPath = (fullPath: string) => path.relative(ROOT_DIR, fullPath);
@@ -791,6 +808,255 @@ const serializeSkillFile = (data: Record<string, unknown>, body: string) => {
   return `${lines.join("\n")}\n\n${trimmedBody}`;
 };
 
+const isFile = async (targetPath: string) => {
+  try {
+    return (await stat(targetPath)).isFile();
+  } catch {
+    return false;
+  }
+};
+
+const isHttpUrl = (value: string) => /^https?:\/\//i.test(value);
+
+const validateDisplayAsset = async (
+  skillDir: string,
+  displayPath: string,
+  field: "image" | "video",
+  value: unknown,
+  allowedExtensions: Set<string>,
+): Promise<Issue[]> => {
+  const issues: Issue[] = [];
+  if (value === undefined) {
+    return issues;
+  }
+  if (typeof value !== "string" || value.trim() === "") {
+    issues.push({
+      skillPath: displayPath,
+      message: `Field '${field}' must be a non-empty string.`,
+      level: "error",
+    });
+    return issues;
+  }
+  if (isHttpUrl(value)) {
+    return issues;
+  }
+  const normalized = value.replace(/^\.\//, "");
+  const extension = path.extname(normalized).toLowerCase();
+  if (!allowedExtensions.has(extension)) {
+    issues.push({
+      skillPath: displayPath,
+      message: `Field '${field}' must point to a ${[...allowedExtensions].join(", ")} file or an http(s) URL.`,
+      level: "error",
+    });
+    return issues;
+  }
+  const resolvedPath = path.resolve(skillDir, normalized);
+  const relativePath = path.relative(skillDir, resolvedPath);
+  if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+    issues.push({
+      skillPath: displayPath,
+      message: `Field '${field}' must stay inside the skill directory.`,
+      level: "error",
+    });
+    return issues;
+  }
+  if (!(await isFile(resolvedPath))) {
+    issues.push({
+      skillPath: displayPath,
+      message: `Field '${field}' points to '${normalized}', which does not exist.`,
+      level: "error",
+    });
+  }
+  return issues;
+};
+
+const validateDisplay = async (skillDir: string): Promise<Issue[]> => {
+  const issues: Issue[] = [];
+  const displayFile = path.join(skillDir, DISPLAY_FILE);
+  let raw: string;
+  try {
+    raw = await readFile(displayFile, "utf8");
+  } catch {
+    // DISPLAY.json is optional; skills without it get default rendering.
+    return issues;
+  }
+  const displayPath = toDisplayPath(displayFile);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    issues.push({
+      skillPath: displayPath,
+      message: `Invalid JSON: ${error instanceof Error ? error.message : String(error)}.`,
+      level: "error",
+    });
+    return issues;
+  }
+  if (!isPlainObject(parsed)) {
+    issues.push({
+      skillPath: displayPath,
+      message: "DISPLAY.json must contain a JSON object.",
+      level: "error",
+    });
+    return issues;
+  }
+  const display = parsed as Record<string, unknown>;
+
+  for (const key of Object.keys(display)) {
+    if (!DISPLAY_KNOWN_FIELDS.has(key)) {
+      issues.push({
+        skillPath: displayPath,
+        message: `Unknown field '${key}'. See DISPLAY.md for the supported fields.`,
+        level: "warning",
+      });
+    }
+  }
+
+  if (display.specVersion !== undefined) {
+    const specVersion = display.specVersion;
+    if (typeof specVersion !== "string" || !SEMVER_PATTERN.test(specVersion)) {
+      issues.push({
+        skillPath: displayPath,
+        message: "Field 'specVersion' must be a semantic version string.",
+        level: "error",
+      });
+    } else if (specVersion !== DISPLAY_SPEC_VERSION) {
+      issues.push({
+        skillPath: displayPath,
+        message: `Field 'specVersion' is '${specVersion}'; the current spec is '${DISPLAY_SPEC_VERSION}'.`,
+        level: "warning",
+      });
+    }
+  }
+
+  if (display.icon !== undefined) {
+    const icon = display.icon;
+    if (typeof icon !== "string" || !ICON_PATTERN.test(icon)) {
+      issues.push({
+        skillPath: displayPath,
+        message:
+          "Field 'icon' must be a plain lowercase icon name, with no prefix or file extension.",
+        level: "error",
+      });
+    }
+  }
+
+  issues.push(
+    ...(await validateDisplayAsset(skillDir, displayPath, "image", display.image, IMAGE_EXTENSIONS)),
+    ...(await validateDisplayAsset(skillDir, displayPath, "video", display.video, VIDEO_EXTENSIONS)),
+  );
+
+  for (const field of ["tags", "integrations"] as const) {
+    const value = display[field];
+    if (value === undefined) {
+      continue;
+    }
+    if (!Array.isArray(value)) {
+      issues.push({
+        skillPath: displayPath,
+        message: `Field '${field}' must be an array of strings.`,
+        level: "error",
+      });
+      continue;
+    }
+    const seen = new Set<string>();
+    for (const item of value) {
+      if (typeof item !== "string" || item.trim() === "") {
+        issues.push({
+          skillPath: displayPath,
+          message: `Field '${field}' must contain only non-empty strings.`,
+          level: "error",
+        });
+        continue;
+      }
+      if (item !== item.toLowerCase()) {
+        issues.push({
+          skillPath: displayPath,
+          message: `Field '${field}' entries should be lowercase: '${item}'.`,
+          level: "warning",
+        });
+      }
+      if (seen.has(item)) {
+        issues.push({
+          skillPath: displayPath,
+          message: `Duplicate entry '${item}' in '${field}'.`,
+          level: "warning",
+        });
+      }
+      seen.add(item);
+    }
+  }
+
+  const secrets = display.secrets;
+  if (secrets !== undefined) {
+    if (!Array.isArray(secrets)) {
+      issues.push({
+        skillPath: displayPath,
+        message: "Field 'secrets' must be an array of strings or objects.",
+        level: "error",
+      });
+    } else {
+      const seen = new Set<string>();
+      for (const entry of secrets) {
+        const declaration =
+          typeof entry === "string" ? { secret_name: entry } : entry;
+        if (!isPlainObject(declaration)) {
+          issues.push({
+            skillPath: displayPath,
+            message:
+              "Field 'secrets' entries must be a string or an object with 'secret_name'.",
+            level: "error",
+          });
+          continue;
+        }
+        const record = declaration as Record<string, unknown>;
+        const secretName = record.secret_name;
+        if (
+          typeof secretName !== "string" ||
+          !SECRET_NAME_PATTERN.test(secretName)
+        ) {
+          issues.push({
+            skillPath: displayPath,
+            message:
+              "Field 'secrets' entries need a 'secret_name' matching ^[a-zA-Z_][a-zA-Z0-9_]*$.",
+            level: "error",
+          });
+        } else {
+          if (seen.has(secretName)) {
+            issues.push({
+              skillPath: displayPath,
+              message: `Duplicate secret_name '${secretName}'; the first one wins.`,
+              level: "warning",
+            });
+          }
+          seen.add(secretName);
+        }
+        if (
+          record.description !== undefined &&
+          typeof record.description !== "string"
+        ) {
+          issues.push({
+            skillPath: displayPath,
+            message: "Field 'secrets' entries need a string 'description' when present.",
+            level: "error",
+          });
+        }
+        for (const key of Object.keys(record)) {
+          if (key !== "secret_name" && key !== "description") {
+            issues.push({
+              skillPath: displayPath,
+              message: `Unknown field '${key}' in a 'secrets' entry.`,
+              level: "warning",
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return issues;
+};
+
 const validateSkill = async (skillDir: string): Promise<Issue[]> => {
   const issues: Issue[] = [];
   const skillName = path.basename(skillDir);
@@ -821,6 +1087,8 @@ const validateSkill = async (skillDir: string): Promise<Issue[]> => {
     });
     return issues;
   }
+
+  issues.push(...(await validateDisplay(skillDir)));
 
   let content: string;
   try {
