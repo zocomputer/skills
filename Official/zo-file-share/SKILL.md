@@ -64,7 +64,7 @@ Run from `Skills/file-share/scripts/`:
 
 1. **File Registration** - Use the CLI to register files from anywhere in your workspace
 2. **Access Request** - Users visit the web UI, select a file, enter their email
-3. **Email Confirmation** - A confirmation email is sent via Zo's email API
+3. **Email Confirmation** - A confirmation email is sent from the user's connected Gmail
 4. **Access Granted** - After clicking the confirmation link, a download link is emailed
 
 ## Service Configuration
