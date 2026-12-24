@@ -945,34 +945,6 @@
       "date_added": "2026-02-12"
     },
     {
-      "name": "vapi",
-      "description": "Voice AI integration with Vapi. Enables inbound/outbound phone calls with AI voice agents that can check calendars and book appointments.",
-      "compatibility": "Created for Zo Computer",
-      "metadata": {
-        "author": "anonymous"
-      },
-      "display": {
-        "icon": "phone",
-        "tags": [
-          "ai",
-          "automation",
-          "productivity"
-        ],
-        "integrations": [
-          "google_calendar"
-        ],
-        "secrets": [
-          {
-            "secret_name": "VAPI_PRIVATE_KEY",
-            "description": "Find at dashboard.vapi.ai › API Keys (Private Key)."
-          }
-        ]
-      },
-      "slug": "vapi",
-      "path": "Community/vapi",
-      "date_added": "2026-02-12"
-    },
-    {
       "name": "prompt-improver",
       "description": "Improve and optimize prompts for Claude using Anthropic's official best practices and the 5-Element Persona Framework. Use when asked to improve, refine, optimize, or review a prompt. Also triggers on requests to make prompts clearer, more effective, better structured, or to get better/more realistic outputs from Claude. Covers Claude 4.x-specific techniques, persona engineering, constraint-based prompting, and structured outputs.",
       "metadata": {
