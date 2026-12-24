@@ -95,11 +95,19 @@ export default async (c: Context) => {
 
 ## API Route Calling Zo API
 
+API routes are public, and `/zo/ask` runs the owner's agent with all of its tools. This route checks a secret before it passes a message on. Save a long random value as `ASK_ROUTE_SECRET` in Settings > Advanced, and send it as `Authorization: Bearer <secret>` from your own server or script. Don't put it in page code, where visitors can read it.
+
 ```typescript
 import type { Context } from "hono";
 
 export default async (c: Context) => {
   if (c.req.method !== "POST") return c.json({ error: "POST required" }, 405);
+
+  const secret = process.env.ASK_ROUTE_SECRET;
+  if (!secret) return c.json({ error: "ASK_ROUTE_SECRET not configured" }, 500);
+  if (c.req.header("authorization") !== `Bearer ${secret}`) {
+    return c.json({ error: "Unauthorized" }, 401);
+  }
 
   const { message } = await c.req.json();
   const token = process.env.ZO_CLIENT_IDENTITY_TOKEN;
