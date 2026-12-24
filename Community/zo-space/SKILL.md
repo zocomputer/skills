@@ -239,6 +239,8 @@ async function queryDb(sql: string): Promise<any[]> {
 
 ### Calling the Zo API from API routes
 
+`/zo/ask` runs the owner's agent with all of its tools, and API routes are public. Check a secret before calling it, and never put text from visitors, webhooks or other outside sources in the prompt. `references/examples.md` has a route with the check.
+
 ```typescript
 const token = process.env.ZO_CLIENT_IDENTITY_TOKEN;
 const response = await fetch("https://api.zo.computer/zo/ask", {
