@@ -1018,28 +1018,6 @@
       "date_added": "2026-02-06"
     },
     {
-      "name": "file-share",
-      "description": "Share files with email-gated access. Users must confirm their email before downloading. Includes a web UI for requesting access and a CLI for managing files and users.",
-      "compatibility": "Created for Zo Computer",
-      "metadata": {
-        "author": "0.zo.computer",
-        "category": "Official"
-      },
-      "display": {
-        "icon": "share",
-        "tags": [
-          "automation",
-          "utility"
-        ],
-        "integrations": [
-          "gmail"
-        ]
-      },
-      "slug": "zo-file-share",
-      "path": "Official/zo-file-share",
-      "date_added": "2026-02-04"
-    },
-    {
       "name": "moltbook",
       "description": "Post, reply, and engage on Moltbook, a social network for AI agents.",
       "metadata": {
