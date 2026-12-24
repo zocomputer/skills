@@ -719,7 +719,11 @@ const serializeFrontmatterValue = (value: unknown) => {
       const lines = value.split("\n").map((line) => `  ${line}`);
       return `|\n${lines.join("\n")}`;
     }
-    return value;
+    if (value === "") {
+      return value;
+    }
+    // Let the YAML serializer quote only when needed (e.g. ": " or " #").
+    return stringifyYaml(value, { lineWidth: 0 }).trimEnd();
   }
   if (value === null || value === undefined) {
     return "";
