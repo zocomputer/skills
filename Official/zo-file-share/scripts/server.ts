@@ -137,6 +137,16 @@ function htmlPage(title: string, content: string): string {
 </html>`;
 }
 
+// One plain address, by the rule browsers use for <input type="email"> plus a
+// required dot in the domain: no spaces, quotes, commas or line breaks.
+const EMAIL_PATTERN = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+$/;
+
+function parseEmail(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const email = value.trim();
+  return email.length <= 254 && EMAIL_PATTERN.test(email) ? email : null;
+}
+
 function generateToken(): string {
   return crypto.randomUUID();
 }
@@ -147,24 +157,28 @@ async function sendEmail(to: string, subject: string, body: string) {
     return false;
   }
   
-  const response = await fetch("https://api.zo.computer/zo/ask", {
+  // Call the Gmail tool directly: sending a fixed email doesn't need an agent.
+  const response = await fetch("https://api.zo.computer/zo/tools/use_app_gmail/run", {
     method: "POST",
     headers: {
       "authorization": ZO_TOKEN,
       "content-type": "application/json"
     },
     body: JSON.stringify({
-      input: `Use the Gmail integration to send an email. First call list_app_tools("gmail") to get the tool name, then use use_app_gmail to send an email to "${to}" with subject "${subject}" and the following markdown body:
-
-${body}
-
-Send the email and confirm it was sent. Do not ask for confirmation, just send it.`
+      args: {
+        tool_name: "gmail-send-email",
+        configured_props: { to: [to], subject, body, bodyType: "plaintext" }
+      }
     })
   });
-  
-  const result = await response.json();
-  console.log(`Email send result for ${to}:`, result.output?.substring(0, 200));
-  return response.ok;
+
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result?.success) {
+    console.error(`Email to ${to} failed (HTTP ${response.status}):`, result?.error?.message ?? result?.detail);
+    return false;
+  }
+  console.log(`Email sent to ${to}`);
+  return true;
 }
 
 // Update sendConfirmationEmail to include braille footer
@@ -231,10 +245,11 @@ const server = Bun.serve({
     // Request access to a file
     if (path === "/request-access" && req.method === "POST") {
       try {
-        const { email, file_id } = await req.json();
+        const { email: rawEmail, file_id } = await req.json();
+        const email = parseEmail(rawEmail);
         
         if (!email || !file_id) {
-          return new Response(JSON.stringify({ error: "email and file_id required" }), {
+          return new Response(JSON.stringify({ error: "a valid email and file_id are required" }), {
             status: 400,
             headers: { ...headers, "Content-Type": "application/json" }
           });
