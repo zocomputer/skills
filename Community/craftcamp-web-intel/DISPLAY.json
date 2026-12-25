@@ -1,0 +1,12 @@
+{
+  "specVersion": "0.2.0",
+  "icon": "globe",
+  "tags": ["mcp", "web-intelligence", "research", "finance", "seo"],
+  "integrations": ["apify"],
+  "secrets": [
+    {
+      "secret_name": "APIFY_TOKEN",
+      "description": "Free Apify personal API token ($5/month free credits) from console.apify.com/account/integrations."
+    }
+  ]
+}
