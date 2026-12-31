@@ -1,0 +1,10 @@
+{
+  "icon": "phone-call",
+  "tags": ["communication", "phone"],
+  "secrets": [
+    {
+      "secret_name": "PLACECALL_API_KEY",
+      "description": "Optional. Sign in with OAuth instead, or get a key at api.voygr.tech/checkout."
+    }
+  ]
+}
